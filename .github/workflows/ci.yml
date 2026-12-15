@@ -46,9 +46,18 @@ jobs:
       - name: Install the built wheel in a clean environment
         run: uv run --isolated --no-project --with dist/*.whl python -c "import evolite; print(evolite.__version__)"
 
+  docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv run --locked --only-group docs zensical build --strict
+
   pass: # the job the rule will check. No need to change the ruleset later when jobs are added or modified. Just add them to the needs list.
     if: always() # otherwise this job would be skipped if any of the previous jobs failed
-    needs: [lint, test, package] # wait for all previous jobs to finish
+    needs: [lint, test, package, docs] # wait for all previous jobs to finish
     runs-on: ubuntu-latest
     steps:
       - uses: re-actors/alls-green@release/v1
