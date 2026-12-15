@@ -1,0 +1,55 @@
+name: CI
+on: # runs on pull requests and pushes to main
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency: # only one run per branch at a time (cancelling any in-progress runs)
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false } # don't need to push anything, so don't persist the token
+      - uses: astral-sh/setup-uv@v10
+      - run: uv run --locked ruff check
+      - run: uv run --locked ruff format --check
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@v10
+        with: { python-version: "${{ matrix.python }}" }
+      - run: uv run --locked pytest
+
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@v10
+      - run: uv build
+      - name: Install the built wheel in a clean environment
+        run: uv run --isolated --no-project --with dist/*.whl python -c "import evolite; print(evolite.__version__)"
+
+  pass: # the job the rule will check. No need to change the ruleset later when jobs are added or modified. Just add them to the needs list.
+    if: always() # otherwise this job would be skipped if any of the previous jobs failed
+    needs: [lint, test, package] # wait for all previous jobs to finish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: re-actors/alls-green@release/v1
+        with: { jobs: "${{ toJSON(needs) }}" }
