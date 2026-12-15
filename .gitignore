@@ -1,0 +1,17 @@
+# environment
+.venv/
+
+# compiled files
+__pycache__/
+*.py[cod]
+
+# build artifacts
+dist/
+build/
+
+# metadata
+*.egg-info/
+
+# tools cache
+.pytest_cache/
+.ruff_cache/

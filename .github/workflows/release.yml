@@ -1,0 +1,43 @@
+name: Release
+on: # runs on pushing a tag starting with "v"
+  push:
+    tags: ["v*"]
+permissions: {}
+
+jobs:
+  build: # build once and reused by the other jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v7
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - name: Tag must match the version in pyproject.toml # safety check
+        run: test "v$(uv version --short)" = "$GITHUB_REF_NAME"
+      - run: uv build
+      - uses: actions/upload-artifact@v8 # upload the built wheel so that it can be reused by the other jobs
+        with: { name: dist, path: dist/ }
+
+  testpypi:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: testpypi
+    permissions: { id-token: write } # required for pypa/gh-action-pypi-publish to authenticate
+    steps:
+      - uses: actions/download-artifact@v8 # download the built wheel from the previous job
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with: { repository-url: "https://test.pypi.org/legacy/" }
+
+  pypi:
+    needs: testpypi # only publish to PyPI if the TestPyPI upload succeeded
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions: { id-token: write }
+    steps:
+      - uses: actions/download-artifact@v8
+        with: { name: dist, path: dist/ }
+      - uses: pypa/gh-action-pypi-publish@release/v1

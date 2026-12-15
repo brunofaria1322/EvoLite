@@ -1,0 +1,36 @@
+[project]
+name = "evolite"
+version = "0.0.5"
+description = "Automatic neural network compression"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Bruno Faria", email = "45635455+brunofaria1322@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = []
+
+[project.urls]
+Source = "https://github.com/brunofaria1322/EvoLite"
+Issues = "https://github.com/brunofaria1322/EvoLite/issues"
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]  # errors, pyflakes, import order, bugbear, modern syntax
+
+[tool.pytest]
+minversion = "9.0"
+addopts = ["-ra"]          # summary of skips and failures at the end
+strict = true              # typos in markers and config fail loudly
+testpaths = ["tests"]
+filterwarnings = ["error"] # a new warning fails the tests
