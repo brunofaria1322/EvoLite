@@ -41,3 +41,8 @@ jobs:
       - uses: actions/download-artifact@v8
         with: { name: dist, path: dist/ }
       - uses: pypa/gh-action-pypi-publish@release/v1
+
+  docs:
+    needs: pypi
+    uses: ./.github/workflows/docs.yml
+    permissions: { contents: read, pages: write, id-token: write }

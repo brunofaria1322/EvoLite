@@ -1,6 +1,6 @@
 [project]
 name = "evolite"
-version = "0.0.5"
+version = "0.0.6"
 description = "Automatic neural network compression"
 readme = "README.md"
 license = "MIT"
@@ -14,6 +14,8 @@ dependencies = []
 [project.urls]
 Source = "https://github.com/brunofaria1322/EvoLite"
 Issues = "https://github.com/brunofaria1322/EvoLite/issues"
+Documentation = "https://brunofaria1322.github.io/EvoLite/"
+Changelog = "https://github.com/brunofaria1322/EvoLite/blob/main/CHANGELOG.md"
 
 [build-system]
 requires = ["uv_build>=0.13.6,<0.14.0"]
@@ -23,6 +25,10 @@ build-backend = "uv_build"
 dev = [
     "pytest>=9.2.0",
     "ruff>=0.17.7",
+]
+docs = [
+    "mkdocstrings-python>=2.0.11",
+    "zensical>=0.1.6",
 ]
 
 [tool.ruff.lint]
