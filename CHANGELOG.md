@@ -1,9 +1,20 @@
 # Changelog
 
-All notable changes to EvoLite. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
-and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to EvoLite.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+
+## [0.0.7] - 2026-12-16
+
+### Added
+
+- Type checking with mypy in strict mode.
+- Added GitHub releases to CI with release notes generated from the CHANGELOG.md file.
+
+### Security
+
+- All GitHub Actions pinned to commit hashes, as recommended by [astral](https://github.com/astral-sh) since [v8.0.0](https://github.com/astral-sh/setup-uv/releases/tag/v8.0.0).
 
 ## [0.0.6] - 2026-12-15
 
