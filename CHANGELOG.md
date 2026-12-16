@@ -10,6 +10,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 ### Added
 
 - Type checking with mypy in strict mode.
+- Added GitHub releases to CI with release notes generated from the CHANGELOG.md file.
 
 ### Security
 
