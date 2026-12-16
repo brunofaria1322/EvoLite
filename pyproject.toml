@@ -23,6 +23,7 @@ build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
+    "mypy>=2.4.1",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
@@ -40,3 +41,7 @@ addopts = ["-ra"]          # summary of skips and failures at the end
 strict = true              # typos in markers and config fail loudly
 testpaths = ["tests"]
 filterwarnings = ["error"] # a new warning fails the tests
+
+[tool.mypy]
+strict = true              # every function fully typed; no silent Any
+files = ["src", "tests"]   # what `uv run mypy` checks

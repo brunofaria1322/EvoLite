@@ -15,6 +15,7 @@ build/
 # tools cache
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
 
 # documentation
 site/
