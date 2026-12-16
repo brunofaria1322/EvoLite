@@ -5,6 +5,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.0.7] - 2026-12-16
+
+### Added
+
+- Type checking with mypy in strict mode.
+
+### Security
+
+- All GitHub Actions pinned to commit hashes, as recommended by [astral](https://github.com/astral-sh) since [v8.0.0](https://github.com/astral-sh/setup-uv/releases/tag/v8.0.0).
+
 ## [0.0.6] - 2026-12-15
 
 ### Added
