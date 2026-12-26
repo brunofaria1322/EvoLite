@@ -5,6 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `CITATION.cff`, so you can cite EvoLite in your work.
+
+### Changed
+
+- `README.md` updated with badges and links to the documentation and changelog.
+
 ## [0.0.7] - 2026-12-16
 
 ### Added

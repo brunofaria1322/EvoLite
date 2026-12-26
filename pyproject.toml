@@ -9,6 +9,12 @@ authors = [
     { name = "Bruno Faria", email = "45635455+brunofaria1322@users.noreply.github.com" }
 ]
 requires-python = ">=3.13"
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
 dependencies = []
 
 [project.urls]
