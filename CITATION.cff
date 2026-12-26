@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use EvoLite in your work, please cite it mentioning which version you used."
+authors:
+  - family-names: Faria
+    given-names: Bruno
+    orcid: https://orcid.org/0000-0002-0154-1410
+title: EvoLite
+date-released: 2026-12-15 # first public release
+type: software
+abstract: Automatic neural network compression.
+license: MIT
+repository-code: 'https://github.com/brunofaria1322/EvoLite'
+url: 'https://brunofaria1322.github.io/EvoLite'
+keywords:
+  - model compression
+  - tinyml
