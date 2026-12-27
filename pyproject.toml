@@ -1,6 +1,6 @@
 [project]
 name = "evolite"
-version = "0.0.7"
+version = "0.0.8"
 description = "Automatic neural network compression"
 readme = "README.md"
 license = "MIT"

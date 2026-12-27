@@ -5,13 +5,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.0.8] - 2026-12-27
+
 ### Added
 
+- `README.md`, with badges, installation instructions, links to the documentation and contributing guide, and a citation.
 - `CITATION.cff`, so you can cite EvoLite in your work.
-
-### Changed
-
-- `README.md` updated with badges and links to the documentation and changelog.
+- `CONTRIBUTING.md`, with instructions for contributing to EvoLite.
+- Issue templates for bug reports, feature requests and questions.
 
 ## [0.0.7] - 2026-12-16
 
