@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a feature or share an idea
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you submit a feature request, please check the following:**
+        - I searched the [open and closed issues](https://github.com/brunofaria1322/EvoLite/issues?q=is%3Aissue), and this feature isn't there.
+        - I followed the [contributing guide](https://github.com/brunofaria1322/EvoLite/blob/main/CONTRIBUTING.md).
+
+  - type: textarea
+    attributes:
+      label: What are you trying to do?
+      description: Describe the problem, and why EvoLite can't solve it today.
+    validations:
+      required: true
+
+  - type: textarea
+    attributes:
+      label: How would you like it to work?
+      description: Optional. A command, a few lines of code or a link to a paper all help.

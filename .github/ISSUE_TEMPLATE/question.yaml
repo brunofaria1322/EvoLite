@@ -1,0 +1,25 @@
+name: Question
+description: Ask a question about the project
+labels: [question]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you submit a question, please check the following:**
+        - I searched the [open and closed issues](https://github.com/brunofaria1322/EvoLite/issues?q=is%3Aissue), and this question isn't there.
+        - I followed the [contributing guide](https://github.com/brunofaria1322/EvoLite/blob/main/CONTRIBUTING.md).
+
+  - type: textarea
+    attributes:
+      label: What is your question?
+      description: Please provide as much detail as possible.
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: Versions
+      description: Your EvoLite version, Python version and operating system, if applicable.
+      placeholder: EvoLite 0.0.7, Python 3.13, Windows 11
+    validations:
+      required: false

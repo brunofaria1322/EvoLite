@@ -9,27 +9,37 @@ Automatic neural network compression.
 
 **Early development:** EvoLite is still being built and has no stable release yet.
 
-## Install
+## Installation
 
 EvoLite needs Python 3.13 or newer.
 
 ```bash
+# using uv (recommended)
+uv add evolite
+```
+
+```bash
+# using pip
 pip install evolite
 ```
 
+## Documentation
+
+The documentation for EvoLite is available at [brunofaria1322.github.io/EvoLite](https://brunofaria1322.github.io/EvoLite/).
+
+## Contributing
+
+Bug reports, feature requests and ideas are welcome.
+Please open an issue before you write any code, as explained in the [contributing guide](https://github.com/brunofaria1322/EvoLite/blob/main/CONTRIBUTING.md).
+
 ## Citation
 
-EvoLite is a research project. If you use it in your work, please cite it and say which version you used:
+If you use EvoLite in your work, please cite it mentioning which version you used:
 
 ```text
 Faria, B. (2026). EvoLite [Computer software]. https://github.com/brunofaria1322/EvoLite
 ```
 
-For BibTeX, use **Cite this repository** on the right side of the [GitHub page](https://github.com/brunofaria1322/EvoLite).
-
-## Links
-
-- [Documentation](https://brunofaria1322.github.io/EvoLite/)
-- [Changelog](https://github.com/brunofaria1322/EvoLite/blob/main/CHANGELOG.md)
+## License
 
 EvoLite is free to use, change and share under the [MIT license](https://github.com/brunofaria1322/EvoLite/blob/main/LICENSE).
