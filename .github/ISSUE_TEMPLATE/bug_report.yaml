@@ -1,0 +1,25 @@
+name: Bug report
+description: Something doesn't work as it should
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Before you submit a bug report, please check the following:**
+        - I searched the [open and closed issues](https://github.com/brunofaria1322/EvoLite/issues?q=is%3Aissue), and this bug isn't there.
+        - I followed the [contributing guide](https://github.com/brunofaria1322/EvoLite/blob/main/CONTRIBUTING.md).
+
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: Say what you ran, what you expected, and what happened instead. Include the full error message.
+    validations:
+      required: true
+
+  - type: input
+    attributes:
+      label: Versions
+      description: Your EvoLite version, Python version and operating system.
+      placeholder: EvoLite 0.0.7, Python 3.13, Windows 11
+    validations:
+      required: true

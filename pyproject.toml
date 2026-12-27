@@ -30,6 +30,7 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=2.4.1",
+    "poethepoet>=0.49.0",
     "pytest>=9.2.0",
     "ruff>=0.17.7",
 ]
@@ -51,3 +52,15 @@ filterwarnings = ["error"] # a new warning fails the tests
 [tool.mypy]
 strict = true              # every function fully typed; no silent Any
 files = ["src", "tests"]   # what `uv run mypy` checks
+
+[tool.poe.tasks.check]
+help = "Run the main CI checks"
+default_item_type = "cmd"
+sequence = [
+    "ruff check",
+    "ruff format --check",
+    "mypy",
+    "pytest",
+    "uv run --only-group docs zensical build --strict",
+]
+ignore_fail = "return_non_zero" # run them all, then fail if any failed
