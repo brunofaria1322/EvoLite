@@ -5,6 +5,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+### Added
+
+- `evolite.load_model` opens an ONNX model, or says clearly why it can't.
+
 ## [0.0.8] - 2026-12-27
 
 ### Added

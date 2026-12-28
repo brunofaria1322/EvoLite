@@ -21,3 +21,5 @@ import evolite
 
 print(evolite.__version__)
 ```
+
+Next: [open a model](open-a-model.md).

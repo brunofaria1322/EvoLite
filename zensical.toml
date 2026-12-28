@@ -13,6 +13,7 @@ repo_name = "brunofaria1322/EvoLite"
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
+  { "Open a model" = "open-a-model.md" },
   { "API reference" = "reference/api.md" },
   { "Changelog" = "changelog.md" }
 ]
