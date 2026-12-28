@@ -15,7 +15,9 @@ classifiers = [
     "Programming Language :: Python :: 3.14",
     "Typing :: Typed",
 ]
-dependencies = []
+dependencies = [
+    "onnx>=1.19",
+]
 
 [project.urls]
 Source = "https://github.com/brunofaria1322/EvoLite"
